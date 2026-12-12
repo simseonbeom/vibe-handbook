@@ -20,6 +20,7 @@ const PATHS = {
   chevronDown: "m6 9 6 6 6-6",
   chevronRight: "m9 6 6 6-6 6",
   external: "M14 4h6v6m0-6L10 14M18 14v6H4V6h6",
+  sidebar: "M4 5h16v14H4zM9 5v14",
 } as const;
 
 export type IconName = keyof typeof PATHS;

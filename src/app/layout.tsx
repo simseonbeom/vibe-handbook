@@ -1,5 +1,7 @@
 import Image from "next/image";
 import logo from "@/assets/logo.png";
+import { AppShell } from "@/components/layout/AppShell";
+import { SidebarToggle } from "@/components/layout/SidebarToggle";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
@@ -54,28 +56,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           본문으로 건너뛰기
         </a>
 
-        <div className="lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-          <aside className="no-print sticky top-0 hidden h-dvh flex-col border-r border-line bg-paper lg:flex">
-            <Link href="/" className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-5">
-              <Image src={logo} alt="" width={28} height={28} className="size-7 shrink-0" priority />
-              <span className="text-[14px] font-semibold tracking-tight">VIBE CODING &amp; DESIGN</span>
-              <span className="ml-auto font-mono text-[10px] tracking-[0.12em] text-faint">HANDBOOK</span>
-            </Link>
-            <div className="scrollbar-none flex-1 overflow-y-auto px-3 py-6">
-              <SidebarNav />
-            </div>
-            <div className="shrink-0 border-t border-line p-3">
-              <ProgressMeter checklists={TRACKED_CHECKLISTS} />
-            </div>
-          </aside>
-
-          <div className="min-w-0">
-            <Topbar checklists={TRACKED_CHECKLISTS} />
-            <main id="main" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-          </div>
-        </div>
+        <AppShell
+          sidebar={
+            <aside className="no-print sticky top-0 hidden h-dvh w-[304px] flex-col border-r border-line bg-paper lg:flex">
+              <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line pl-5 pr-3">
+                <Link href="/" className="flex min-w-0 items-center gap-2.5">
+                  <Image src={logo} alt="" width={28} height={28} className="size-7 shrink-0" priority />
+                  <span className="truncate text-[14px] font-semibold tracking-tight">VIBE CODING &amp; DESIGN</span>
+                </Link>
+                <SidebarToggle className="ml-auto" />
+              </div>
+              <div className="scrollbar-none flex-1 overflow-y-auto px-4 py-5">
+                <SidebarNav />
+              </div>
+              <div className="shrink-0 border-t border-line p-4">
+                <ProgressMeter checklists={TRACKED_CHECKLISTS} />
+              </div>
+            </aside>
+          }
+        >
+          <Topbar checklists={TRACKED_CHECKLISTS} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+        </AppShell>
         <SearchDialog />
       </body>
     </html>

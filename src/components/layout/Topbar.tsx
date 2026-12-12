@@ -12,12 +12,15 @@ import { Icon } from "@/components/ui/Icon";
 import { SidebarNav, useActiveHref } from "./SidebarNav";
 import { ProgressMeter } from "./ProgressMeter";
 import { openSearch } from "./SearchDialog";
+import { SidebarToggle } from "./SidebarToggle";
+import { useSidebar } from "./AppShell";
 
 export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
   const active = useActiveHref();
   const pathname = usePathname();
   const current = FLAT_NAV.find((item) => item.href === active);
   const isExactPage = current?.href === pathname;
+  const { collapsed } = useSidebar();
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
@@ -28,7 +31,9 @@ export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
           <span className="text-sm font-semibold tracking-tight">VIBE HANDBOOK</span>
         </Link>
 
+        <SidebarToggle whenCollapsed className="-ml-1" />
         <nav aria-label="현재 위치" className="hidden min-w-0 items-center gap-2 text-[13px] lg:flex">
+          {collapsed && <Image src={logo} alt="" width={24} height={24} className="size-6 shrink-0" />}
           <Link href="/" className="font-semibold tracking-tight">
             VIBE HANDBOOK
           </Link>

@@ -9,7 +9,12 @@ export interface NavItem {
 
 export interface NavSection {
   key: string;
+  /** 상단 위치 표시용 (예: SECTION 03 · 배포) */
   label: string;
+  /** 사이드바 그룹 머리: 번호 · 작은 제목 · 큰 제목 */
+  num: string;
+  eyebrow: string;
+  title: string;
   items: NavItem[];
 }
 
@@ -21,6 +26,9 @@ export const NAV: NavSection[] = [
   {
     key: "start",
     label: "START HERE",
+    num: "★",
+    eyebrow: "START HERE",
+    title: "시작하기 · 가이드",
     items: [
       { title: "핸드북 홈", href: "/" },
       { title: "이 핸드북 쓰는 법", href: "/start/how-to" },
@@ -33,10 +41,12 @@ export const NAV: NavSection[] = [
   ...SECTIONS.map((section) => ({
     key: section.key,
     label: `${section.label} · ${section.title}`,
+    num: /^\d+$/.test(section.key) ? section.key.padStart(2, "0") : section.key,
+    eyebrow: section.label,
+    title: section.title,
     items: VIDEOS.filter((v) => v.section === section.key).map((v) => ({
       title: v.title,
       href: videoHref(v.code),
-      badge: v.code,
     })),
   })).filter((s) => s.items.length > 0),
 ];
