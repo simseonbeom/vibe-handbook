@@ -55,6 +55,22 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 88px;
+    --side: 304px;
+  }
+  /* GSAP이 등장 애니메이션을 준비하기 전에 본문이 먼저 번쩍 보이지 않게 합니다.
+     스크립트가 실패해도 1.5초 뒤에는 보이도록 안전장치를 둡니다. */
+  html.motion #main {
+    visibility: hidden;
+    animation: motion-fallback 0s 1.5s forwards;
+  }
+  @keyframes motion-fallback {
+    to {
+      visibility: visible;
+    }
+  }
+  .split-line {
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
   }
   body {
     background: var(--color-paper);

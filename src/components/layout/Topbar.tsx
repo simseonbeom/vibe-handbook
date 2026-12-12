@@ -14,6 +14,7 @@ import { ProgressMeter } from "./ProgressMeter";
 import { openSearch } from "./SearchDialog";
 import { SidebarToggle } from "./SidebarToggle";
 import { useSidebar } from "./AppShell";
+import { getSmoother } from "@/lib/motion";
 
 export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
   const active = useActiveHref();
@@ -23,7 +24,7 @@ export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
   const { collapsed } = useSidebar();
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+    <header className="no-print relative border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       <div className="flex h-14 items-center gap-3 px-4 md:px-6">
         <MobileMenu checklists={checklists} />
         <Link href="/" className="flex items-center gap-2 lg:hidden">
@@ -62,6 +63,7 @@ export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
           </kbd>
         </button>
       </div>
+      <ReadingProgress />
     </header>
   );
 }
@@ -123,5 +125,32 @@ function MobileMenu({ checklists }: { checklists: TrackedChecklist[] }) {
         </div>
       </dialog>
     </>
+  );
+}
+
+/** 상단 바 아래쪽에 읽은 만큼 차오르는 선 */
+function ReadingProgress() {
+  const bar = useRef<HTMLSpanElement>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    let raf = 0;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const smoother = getSmoother();
+      const y = smoother ? smoother.scrollTop() : window.scrollY;
+      el.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      raf = requestAnimationFrame(update);
+    };
+    raf = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+  return (
+    <span
+      ref={bar}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left scale-x-0 bg-accent"
+    />
   );
 }

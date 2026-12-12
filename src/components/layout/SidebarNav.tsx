@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { usePathname } from "next/navigation";
 import { NAV, FLAT_NAV } from "@/content/nav";
 import { Icon } from "@/components/ui/Icon";
@@ -101,11 +102,12 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   <Icon
                     name="chevronDown"
                     size={15}
-                    className={`transition-transform group-hover:text-ink ${isOpen ? "" : "-rotate-90"}`}
+                    className={`transition-transform duration-300 group-hover:text-ink ${isOpen ? "" : "-rotate-90"}`}
                   />
                 </span>
               </button>
-              <ul id={id} hidden={!isOpen} className="mb-3 ml-[27px] border-l border-line">
+              <Collapse open={isOpen} id={id}>
+              <ul className="mb-3 ml-[27px] border-l border-line">
                 {section.items.map((item) => {
                   const isActive = item.href === active;
                   return (
@@ -126,10 +128,40 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   );
                 })}
               </ul>
+              </Collapse>
             </li>
           );
         })}
       </ul>
     </nav>
+  );
+}
+
+/** 섹션 목록을 높이 애니메이션으로 접고 폅니다. */
+function Collapse({ open, id, children }: { open: boolean; id: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const instant = first.current || prefersReducedMotion();
+    first.current = false;
+    if (instant) {
+      gsap.set(el, { height: open ? "auto" : 0, display: open ? "block" : "none" });
+      return;
+    }
+    const items = el.querySelectorAll("li");
+    if (open) {
+      gsap.set(el, { display: "block" });
+      gsap.fromTo(el, { height: 0 }, { height: "auto", duration: 0.45, ease: "power3.out" });
+      gsap.fromTo(items, { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.03 });
+    } else {
+      gsap.to(el, { height: 0, duration: 0.35, ease: "power3.inOut", onComplete: () => gsap.set(el, { display: "none" }) });
+    }
+  }, [open]);
+  return (
+    <div ref={ref} id={id} className="overflow-hidden" style={open ? undefined : { display: "none", height: 0 }}>
+      {children}
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { getPrevNext, type NavItem } from "@/content/nav";
 import type { TocItem } from "@/content";
 import { Icon } from "@/components/ui/Icon";
 import { Toc } from "./Toc";
+import { PinnedAside } from "./PinnedAside";
 
 /**
  * 공통 문서 레이아웃
@@ -55,9 +56,9 @@ export function DocShell({
           {(nav.prev || nav.next) && (
             <nav aria-label="이전 / 다음 문서" className="no-print mt-24 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
               {nav.prev ? (
-                <Link href={nav.prev.href} className="group rounded-md border border-line bg-canvas p-4 hover:border-ink">
+                <Link href={nav.prev.href} className="group rounded-md border border-line bg-canvas p-4 transition-colors duration-300 hover:border-ink">
                   <span className="flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-faint">
-                    <Icon name="arrowLeft" size={13} /> 이전
+                    <Icon name="arrowLeft" size={13} className="transition-transform duration-300 group-hover:-translate-x-1" /> 이전
                   </span>
                   <span className="mt-1.5 block text-[15px] font-semibold">{nav.prev.title}</span>
                 </Link>
@@ -65,9 +66,9 @@ export function DocShell({
                 <span />
               )}
               {nav.next && (
-                <Link href={nav.next.href} className="group rounded-md border border-line bg-canvas p-4 text-right hover:border-ink">
+                <Link href={nav.next.href} className="group rounded-md border border-line bg-canvas p-4 text-right transition-colors duration-300 hover:border-ink">
                   <span className="flex items-center justify-end gap-1.5 font-mono text-[11px] tracking-wider text-faint">
-                    다음 <Icon name="arrowRight" size={13} />
+                    다음 <Icon name="arrowRight" size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                   <span className="mt-1.5 block text-[15px] font-semibold">{nav.next.title}</span>
                 </Link>
@@ -78,9 +79,9 @@ export function DocShell({
 
         {showToc && (
           <aside className="no-print hidden xl:block">
-            <div className="sticky top-24 max-h-[calc(100dvh-120px)] overflow-y-auto">
+            <PinnedAside>
               <Toc items={toc} scope={href} />
-            </div>
+            </PinnedAside>
           </aside>
         )}
       </div>

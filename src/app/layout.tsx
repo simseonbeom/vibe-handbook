@@ -48,6 +48,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${pretendard.variable} ${geistMono.variable} antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh">
         <a
           href="#main"
@@ -58,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <AppShell
           sidebar={
-            <aside className="no-print sticky top-0 hidden h-dvh w-[304px] flex-col border-r border-line bg-paper lg:flex">
+            <aside className="no-print flex h-dvh w-[304px] flex-col border-r border-line bg-paper">
               <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line pl-5 pr-3">
                 <Link href="/" className="flex min-w-0 items-center gap-2.5">
                   <Image src={logo} alt="" width={28} height={28} className="size-7 shrink-0" priority />
@@ -74,8 +81,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </aside>
           }
+          topbar={<Topbar checklists={TRACKED_CHECKLISTS} />}
         >
-          <Topbar checklists={TRACKED_CHECKLISTS} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>

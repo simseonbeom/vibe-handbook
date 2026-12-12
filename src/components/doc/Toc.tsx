@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { TocItem } from "@/content";
+import { scrollToTarget } from "@/lib/motion";
 
 /**
  * 문서 내 목차 + 현재 섹션 표시
@@ -52,7 +53,7 @@ export function Toc({ items, scope }: { items: TocItem[]; scope: string }) {
                   const target = root?.querySelector<HTMLElement>(`[id="${item.id}"]`);
                   if (!target) return;
                   event.preventDefault();
-                  target.scrollIntoView({ block: "start" });
+                  scrollToTarget(target);
                   target.focus({ preventScroll: true });
                   history.replaceState(null, "", `#${item.id}`);
                   setActive(item.id);
@@ -71,7 +72,7 @@ export function Toc({ items, scope }: { items: TocItem[]; scope: string }) {
         href="#main"
         onClick={(e) => {
           e.preventDefault();
-          window.scrollTo({ top: 0 });
+          scrollToTarget(0);
         }}
         className="mt-5 inline-block pl-4 text-xs text-faint hover:text-ink"
       >
