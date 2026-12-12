@@ -7,6 +7,21 @@ import { Icon } from "@/components/ui/Icon";
 
 let cache: SearchEntry[] | null = null;
 
+/** 검색어를 입력하기 전에 보여 주는 바로가기 [이름, 주소, 표시] */
+const QUICK_LINKS: [string, string, string][] = [
+  ["프롬프트 모아 보기", "/guide/prompts", "GUIDE"],
+  ["도구와 요금", "/guide/tools", "GUIDE"],
+  ["자주 막히는 곳", "/guide/troubles", "GUIDE"],
+  ["용어 사전", "/guide/glossary", "GUIDE"],
+  ["Higgsfield를 Claude에 연결", "/videos/3-2", "3-2"],
+  ["Claude Code 설치 · 터미널", "/videos/4-2", "4-2"],
+  ["GitHub Pages로 배포", "/videos/6-2", "6-2"],
+  ["Supabase 회원가입 · 로그인", "/videos/8-3", "8-3"],
+];
+
+/** 누르면 바로 검색되는 단어 */
+const KEYWORDS = ["AI 티", "크레딧", "MCP", "Nano Banana", "히어로", "GSAP", "배포", "Figma", "로그인", "광고"];
+
 function score(entry: SearchEntry, terms: string[]) {
   let total = 0;
   const title = entry.title.toLowerCase();
@@ -137,7 +152,7 @@ export function SearchDialog() {
           aria-expanded={results.length > 0}
           aria-controls={listId}
           aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
-          placeholder="가이드 전체 검색 (예: 접근성, 카드뉴스, MVP)"
+          placeholder="영상 · 프롬프트 · 용어 검색 (예: 크레딧, MCP, 배포)"
           className="h-14 w-full bg-transparent text-[15px] outline-none placeholder:text-faint"
         />
         <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint sm:block">
@@ -150,20 +165,33 @@ export function SearchDialog() {
           <div className="p-5 text-sm text-muted">
             <p className="font-mono text-[10.5px] tracking-[0.14em] text-faint">QUICK LINKS</p>
             <ul className="mt-3 grid gap-1 sm:grid-cols-2">
-              {[
-                ["이번 주 할 일 확인", "/roadmap/schedule"],
-                ["산출물 갤러리", "/deliverables"],
-                ["최종 제출 체크리스트", "/final/checklist"],
-                ["웹 접근성 가이드", "/guide/accessibility"],
-              ].map(([label, href]) => (
+              {QUICK_LINKS.map(([label, href, tag]) => (
                 <li key={href}>
                   <button
                     type="button"
                     onClick={() => go(href)}
-                    className="flex w-full items-center justify-between rounded px-2 py-2 text-left text-ink hover:bg-subtle"
+                    className="group flex w-full items-center gap-2.5 rounded px-2 py-2 text-left text-ink hover:bg-subtle"
                   >
-                    {label}
-                    <Icon name="arrowRight" size={14} className="text-faint" />
+                    <span className="w-9 shrink-0 font-mono text-[10.5px] text-faint">{tag}</span>
+                    <span className="min-w-0 flex-1 truncate">{label}</span>
+                    <Icon name="arrowRight" size={14} className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-mono text-[10.5px] tracking-[0.14em] text-faint">자주 찾는 말</p>
+            <ul className="mt-2.5 flex flex-wrap gap-1.5">
+              {KEYWORDS.map((k) => (
+                <li key={k}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery(k);
+                      inputRef.current?.focus();
+                    }}
+                    className="rounded-full border border-line px-2.5 py-1 text-[12.5px] text-ink-2 hover:border-ink hover:text-ink"
+                  >
+                    {k}
                   </button>
                 </li>
               ))}
