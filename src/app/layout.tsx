@@ -1,3 +1,5 @@
+import Image from "next/image";
+import logo from "@/assets/logo.png";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
@@ -55,9 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
           <aside className="no-print sticky top-0 hidden h-dvh flex-col border-r border-line bg-paper lg:flex">
             <Link href="/" className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-5">
-              <span className="grid size-6 place-items-center bg-ink font-mono text-[10px] font-semibold text-white">
-                V
-              </span>
+              <Image src={logo} alt="" width={28} height={28} className="size-7 shrink-0" priority />
               <span className="text-[14px] font-semibold tracking-tight">VIBE CODING &amp; DESIGN</span>
               <span className="ml-auto font-mono text-[10px] tracking-[0.12em] text-faint">HANDBOOK</span>
             </Link>

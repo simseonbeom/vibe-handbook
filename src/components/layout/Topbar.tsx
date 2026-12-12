@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import logo from "@/assets/logo.png";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -21,9 +24,7 @@ export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
       <div className="flex h-14 items-center gap-3 px-4 md:px-6">
         <MobileMenu checklists={checklists} />
         <Link href="/" className="flex items-center gap-2 lg:hidden">
-          <span className="grid size-6 place-items-center bg-ink font-mono text-[10px] font-semibold text-white">
-            V
-          </span>
+          <Image src={logo} alt="" width={28} height={28} className="size-7 shrink-0" priority />
           <span className="text-sm font-semibold tracking-tight">VIBE HANDBOOK</span>
         </Link>
 
