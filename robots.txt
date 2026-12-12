@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://simseonbeom.github.io/vibe-handbook/sitemap.xml
