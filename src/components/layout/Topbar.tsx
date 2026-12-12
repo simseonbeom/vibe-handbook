@@ -13,6 +13,7 @@ import { SidebarNav, useActiveHref } from "./SidebarNav";
 import { ProgressMeter } from "./ProgressMeter";
 import { openSearch } from "./SearchDialog";
 import { SidebarToggle } from "./SidebarToggle";
+import { DisplayToggles } from "./DisplayToggles";
 import { useSidebar } from "./AppShell";
 import { getSmoother } from "@/lib/motion";
 
@@ -62,6 +63,7 @@ export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
             ⌘K
           </kbd>
         </button>
+        <DisplayToggles />
       </div>
       <ReadingProgress />
     </header>

@@ -42,9 +42,11 @@ export function detectLang(code: string, label?: string): Lang {
 async function highlight(code: string, lang: Lang, theme: "dark" | "light") {
 
   const hl = await getHighlighter();
+  if (theme === "dark") return hl.codeToHtml(code, { lang, theme: "github-dark-default" });
+  // 밝은 상자용: 다크 모드에서 쓸 색도 --shiki-dark로 함께 넣어 둡니다(globals.css의 .code-hl.dual).
   return hl.codeToHtml(code, {
     lang,
-    theme: theme === "dark" ? "github-dark-default" : "github-light-default",
+    themes: { light: "github-light-default", dark: "github-dark-default" },
   });
 }
 
@@ -60,5 +62,5 @@ export async function CodeHighlight({
   className?: string;
 }) {
   const html = await highlight(code, detectLang(code, lang), theme);
-  return <div className={`code-hl ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={`code-hl ${theme === "light" ? "dual" : ""} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

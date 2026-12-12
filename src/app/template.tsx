@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useMotionChosen } from "@/lib/prefs";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, SplitText, getSmoother } from "@/lib/motion";
@@ -36,6 +37,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   // 같은 종류의 페이지끼리(영상 → 영상) 옮길 때도 새로 그리도록 주소를 key로 씁니다.
   const pathname = usePathname();
+  const motion = useMotionChosen();
+  const lastPath = useRef<string | null>(null);
 
   useGSAP(
     () => {
@@ -44,13 +47,16 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
       // 새 페이지는 그리기 전에 맨 위로 바로 옮깁니다(부드러운 스크롤이 위로 미끄러지는 것 방지).
       const smoother = getSmoother();
-      if (!location.hash) {
+      const moved = lastPath.current !== pathname;
+      lastPath.current = pathname;
+      if (moved && !location.hash) {
         if (smoother) smoother.scrollTop(0);
         else window.scrollTo(0, 0);
       }
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (!motion) return;
         const start = performance.now();
         const header = el.querySelector<HTMLElement>("[data-doc] article > header");
         const h1 = header?.querySelector("h1");
@@ -145,7 +151,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
       ScrollTrigger.refresh();
       return () => mm.revert();
     },
-    { scope: root, dependencies: [pathname], revertOnUpdate: true },
+    { scope: root, dependencies: [pathname, motion], revertOnUpdate: true },
   );
 
   return (

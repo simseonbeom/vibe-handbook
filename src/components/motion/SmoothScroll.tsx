@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollSmoother, scrollToTarget } from "@/lib/motion";
+import { useMotionChosen } from "@/lib/prefs";
 
 /**
  * GSAP ScrollSmoother로 페이지 전체를 부드럽게 스크롤합니다.
@@ -12,10 +13,14 @@ import { gsap, ScrollSmoother, scrollToTarget } from "@/lib/motion";
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const motion = useMotionChosen();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!motion) return;
+      // 켜고 끌 때 보던 자리를 그대로 유지합니다.
+      const y = window.scrollY;
       const smoother = ScrollSmoother.create({
         wrapper: wrapper.current!,
         content: content.current!,
@@ -23,14 +28,19 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         effects: true,
         smoothTouch: false,
       });
-      if (location.hash) {
+      if (y) smoother.scrollTop(y);
+      else if (location.hash) {
         const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (el) requestAnimationFrame(() => scrollToTarget(el, false));
       }
-      return () => smoother.kill();
+      return () => {
+        const at = smoother.scrollTop();
+        smoother.kill();
+        requestAnimationFrame(() => window.scrollTo(0, at));
+      };
     });
     return () => mm.revert();
-  });
+  }, { dependencies: [motion], revertOnUpdate: true });
 
   // 같은 페이지 안의 #링크는 부드러운 스크롤로 이동합니다.
   useEffect(() => {

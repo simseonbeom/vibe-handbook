@@ -17,8 +17,10 @@ export const EASE = "power3.out";
 /** 상단 고정 바(56px) + 여유 */
 export const HEADER_OFFSET = 88;
 
+/** 운영체제의 '동작 줄이기'를 켰거나, 핸드북에서 애니메이션을 끈 경우 */
 export function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof window === "undefined") return false;
+  return document.documentElement.dataset.motion === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function getSmoother() {

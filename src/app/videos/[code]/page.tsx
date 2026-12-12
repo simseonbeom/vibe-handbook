@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/videos/[code]">):
 
 const TONE = {
   note: { icon: "info" as const, label: "NOTE", cls: "border-line bg-subtle/70", iconCls: "text-muted" },
-  warn: { icon: "alert" as const, label: "CAUTION", cls: "border-[#e7c9a9] bg-[#fdf6ee]", iconCls: "text-[#9a4a00]" },
+  warn: { icon: "alert" as const, label: "CAUTION", cls: "border-warn-line bg-warn-soft", iconCls: "text-warn-ink" },
   key: { icon: "key" as const, label: "KEY POINT", cls: "border-ink bg-canvas", iconCls: "text-accent-ink" },
 };
 

@@ -52,7 +52,7 @@ export function PromptBox({ where, text, note, index }: { where: string; text: s
           type="button"
           onClick={copy}
           className={`no-print ml-auto inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors ${
-            copied ? "border-ink bg-ink text-white" : "border-line bg-canvas text-ink hover:border-ink"
+            copied ? "border-ink bg-ink text-on-ink" : "border-line bg-canvas text-ink hover:border-ink"
           }`}
           aria-label={copied ? "복사했습니다" : "프롬프트 복사"}
         >

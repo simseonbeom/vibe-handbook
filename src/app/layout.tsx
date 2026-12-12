@@ -46,26 +46,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbfbfa",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
+      suppressHydrationWarning
       className={`${pretendard.variable} ${geistMono.variable} antialiased`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}`,
+            __html: `try{var d=document.documentElement,t=localStorage.getItem("vhb:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;var m=localStorage.getItem("vhb:motion")!=="off";d.dataset.motion=m?"on":"off";if(m&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion")}catch(e){}`,
           }}
         />
       </head>
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only z-50 rounded bg-ink px-4 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded bg-ink px-4 py-2 text-sm text-on-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           본문으로 건너뛰기
         </a>

@@ -43,7 +43,7 @@ export default function TroublesPage() {
                   </Link>
                 </div>
                 <div className="flex gap-2.5 px-5 py-3 md:border-l md:border-line md:p-5">
-                  <Icon name="alert" size={15} className="mt-1 shrink-0 text-[#9a4a00]" />
+                  <Icon name="alert" size={15} className="mt-1 shrink-0 text-warn-ink" />
                   <p className="text-[14.5px] font-medium leading-relaxed">
                     <Rich text={t.problem} />
                   </p>

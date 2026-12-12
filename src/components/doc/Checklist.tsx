@@ -70,7 +70,7 @@ export function Checklist({
                 <span
                   aria-hidden="true"
                   className={`mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-[4px] border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
-                    isChecked ? "border-ink bg-ink text-white" : "border-line-strong bg-canvas"
+                    isChecked ? "border-ink bg-ink text-on-ink" : "border-line-strong bg-canvas"
                   }`}
                 >
                   {isChecked && <Icon name="check" size={13} strokeWidth={2.5} />}

@@ -10,7 +10,7 @@ export default function NotFound() {
           주소가 바뀌었거나 삭제된 문서일 수 있습니다. 상단의 검색(⌘K)을 이용하거나 아래 링크로 이동해 주세요.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">핸드북 홈</Link>
+          <Link href="/" className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-on-ink">핸드북 홈</Link>
           <Link href="/guide/prompts" className="rounded-full border border-ink px-5 py-3 text-sm font-semibold">프롬프트 모아 보기</Link>
         </div>
       </div>

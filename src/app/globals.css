@@ -26,6 +26,13 @@
   --color-bad: #b42318;
   --color-bad-soft: #fcefed;
 
+  /* 진한 면(bg-ink) 위의 글자 · 주의 상자 */
+  --color-on-ink: #ffffff;
+  --color-accent-on-ink: #f0b49a;
+  --color-warn-line: #e7c9a9;
+  --color-warn-soft: #fdf6ee;
+  --color-warn-ink: #9a4a00;
+
   /* akka.zip (산출물 예시 브랜드) 토큰 */
   --color-archive-paper: #0e0e0e;
   --color-archive-ink: #141414;
@@ -49,6 +56,40 @@
       transform: none;
     }
   }
+}
+
+/* 다크 모드: 같은 이름의 색 값을 어둡게 바꿉니다(포인트 컬러는 그대로, 글자용만 밝게). */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0f0f10;
+  --color-canvas: #161618;
+  --color-subtle: #1e1e21;
+  --color-line: #2a2a2e;
+  --color-line-strong: #3b3b40;
+  --color-ink: #f1f0ec;
+  --color-ink-2: #d4d3ce;
+  --color-muted: #a6a6ac;
+  --color-faint: #7d7d84;
+  --color-accent: #ff5a14;
+  --color-accent-ink: #ff8a4f;
+  --color-accent-soft: #2b1a11;
+  --color-good: #52c48c;
+  --color-good-soft: #10241a;
+  --color-bad: #f2796c;
+  --color-bad-soft: #2d1513;
+  --color-on-ink: #0c0c0d;
+  --color-accent-on-ink: #c43c00;
+  --color-warn-line: #5b3f24;
+  --color-warn-soft: #22180f;
+  --color-warn-ink: #f0a45e;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* 밝은 테마용 코드 강조(shiki)는 다크 모드에서 어두운 테마 색으로 바꿔 씁니다. */
+html[data-theme="dark"] .code-hl.dual span {
+  color: var(--shiki-dark) !important;
 }
 
 @layer base {
@@ -82,7 +123,7 @@
   }
   ::selection {
     background: var(--color-ink);
-    color: #fff;
+    color: var(--color-paper);
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -145,6 +186,54 @@
   }
 }
 
+/* ───────── 테마 전환: 잉크가 번지듯 물듦 (lib/prefs.ts의 setTheme) ───────── */
+@property --ink {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+/* 전환 중에는 개별 요소의 색 transition을 꺼야 새 화면이 처음부터 새 색으로 찍힙니다. */
+.theme-ink *,
+.theme-ink *::before,
+.theme-ink *::after {
+  transition: none !important;
+}
+.theme-ink::view-transition-old(root),
+.theme-ink::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-ink::view-transition-new(root) {
+  /* 가장자리를 여러 단계로 흐리게 → 경계가 칼같지 않고 스며드는 느낌 */
+  --feather: 180px;
+  mask-image: radial-gradient(
+    circle at var(--ink-x) var(--ink-y),
+    #000 calc(var(--ink) - var(--feather)),
+    rgba(0, 0, 0, 0.75) calc(var(--ink) - var(--feather) * 0.55),
+    rgba(0, 0, 0, 0.3) calc(var(--ink) - var(--feather) * 0.2),
+    transparent var(--ink)
+  );
+  animation: ink-spread 1.1s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+@keyframes ink-spread {
+  from {
+    --ink: 0px;
+  }
+  to {
+    --ink: calc(var(--ink-r) + var(--feather));
+  }
+}
+
+/* 핸드북에서 애니메이션을 끈 경우: 운영체제의 '동작 줄이기'와 같게 처리 */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -162,6 +251,25 @@
   }
   body {
     background: #fff;
+  }
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --color-paper: #fbfbfa;
+    --color-canvas: #ffffff;
+    --color-subtle: #f3f3f1;
+    --color-line: #e4e3df;
+    --color-line-strong: #cfcdc7;
+    --color-ink: #0c0c0d;
+    --color-ink-2: #2b2b2e;
+    --color-muted: #5f5f66;
+    --color-faint: #8a8a90;
+    --color-accent-ink: #c43c00;
+    --color-accent-soft: #fff1ea;
+    --color-good: #11743f;
+    --color-good-soft: #ecf6f0;
+    --color-bad: #b42318;
+    --color-bad-soft: #fcefed;
+    --color-on-ink: #ffffff;
   }
   .print-full {
     max-width: none !important;

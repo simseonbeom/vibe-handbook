@@ -85,7 +85,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-[4px] font-mono text-[12px] font-semibold ${
-                    hasActive ? "bg-ink text-white" : "border border-line bg-canvas text-ink-2"
+                    hasActive ? "bg-ink text-on-ink" : "border border-line bg-canvas text-ink-2"
                   }`}
                   aria-hidden="true"
                 >

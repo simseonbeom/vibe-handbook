@@ -69,7 +69,7 @@ export default function Home() {
           <div data-speed="0.7" className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[78%] opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
           <div className="relative">
             <div data-intro="-6" className="flex flex-wrap items-center gap-3">
-              <span className="bg-ink px-2 py-1 font-mono text-[12px] font-semibold tracking-[0.12em] text-white">HANDBOOK</span>
+              <span className="bg-ink px-2 py-1 font-mono text-[12px] font-semibold tracking-[0.12em] text-on-ink">HANDBOOK</span>
               <span className="font-mono text-[12px] tracking-[0.12em] text-muted">VIBE CODING &amp; VIBE DESIGN · STUDENT GUIDE</span>
             </div>
             <h1 id="hero-title" data-split="chars" className="mt-8 text-[clamp(52px,10vw,152px)] font-extrabold leading-[0.88] tracking-[-0.055em]">
@@ -95,11 +95,11 @@ export default function Home() {
                 </p>
                 <div data-intro="3" className="mt-8 flex flex-wrap gap-3">
                   {first && (
-                    <Link href={videoHref(first.code)} data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-white hover:bg-ink-2">
+                    <Link href={videoHref(first.code)} data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-on-ink hover:bg-ink-2">
                       첫 영상부터 시작하기 <Icon name="arrowRight" />
                     </Link>
                   )}
-                  <Link href="/guide/tools" data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-white">
+                  <Link href="/guide/tools" data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-on-ink">
                     도구와 요금 먼저 보기
                   </Link>
                 </div>
@@ -197,11 +197,11 @@ export default function Home() {
           </blockquote>
           <div data-reveal className="mt-12 flex flex-wrap gap-3">
             {first && (
-              <Link href={videoHref(first.code)} data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-white hover:bg-ink-2">
+              <Link href={videoHref(first.code)} data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-on-ink hover:bg-ink-2">
                 첫 영상부터 시작하기 <Icon name="arrowRight" />
               </Link>
             )}
-            <Link href="/guide/glossary" data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-white">
+            <Link href="/guide/glossary" data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-on-ink">
               용어 사전
             </Link>
           </div>
