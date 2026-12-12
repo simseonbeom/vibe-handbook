@@ -14,9 +14,9 @@ const META = [
 ];
 
 const QUESTIONS = [
-  { q: "이 영상에서 뭘 하나요?", a: "영상마다 할 일 한 줄, 파트별로 중점적으로 설명하는 것", href: "/start/how-to", cta: "핸드북 쓰는 법" },
-  { q: "영상 속 프롬프트를 그대로 쓰고 싶어요", a: "모든 프롬프트를 복사 버튼과 함께 모았습니다", href: "/guide/prompts", cta: "프롬프트 모아 보기" },
-  { q: "결과가 영상과 달라요", a: "실제로 막혔던 곳과 해결 방법", href: "/guide/troubles", cta: "자주 막히는 곳" },
+  { q: "이 영상에서 뭘 하나요?", a: "영상마다 한 페이지씩 있어요. 뭘 하는 영상인지 맨 위에 적어 뒀어요.", href: "/start/how-to", cta: "핸드북 쓰는 법" },
+  { q: "영상 속 프롬프트를 그대로 쓰고 싶어요", a: "영상에서 입력한 그대로 모아 뒀어요. 복사해서 쓰시면 돼요.", href: "/guide/prompts", cta: "프롬프트 모아 보기" },
+  { q: "결과가 영상과 달라요", a: "찍으면서 실제로 막혔던 곳이랑 푼 방법이에요.", href: "/guide/troubles", cta: "자주 막히는 곳" },
 ];
 
 const FLOW = [
@@ -100,7 +100,7 @@ export default function Home() {
                     </Link>
                   )}
                   <Link href="/guide/tools" data-magnetic className="inline-flex h-12 items-center gap-2 rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-on-ink">
-                    도구와 요금 먼저 보기
+                    준비물 · 요금
                   </Link>
                 </div>
               </div>
