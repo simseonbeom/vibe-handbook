@@ -1,0 +1,121 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { FLAT_NAV } from "@/content/nav";
+import type { TrackedChecklist } from "@/content";
+import { Icon } from "@/components/ui/Icon";
+import { SidebarNav, useActiveHref } from "./SidebarNav";
+import { ProgressMeter } from "./ProgressMeter";
+import { openSearch } from "./SearchDialog";
+
+export function Topbar({ checklists }: { checklists: TrackedChecklist[] }) {
+  const active = useActiveHref();
+  const pathname = usePathname();
+  const current = FLAT_NAV.find((item) => item.href === active);
+  const isExactPage = current?.href === pathname;
+
+  return (
+    <header className="no-print sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+      <div className="flex h-14 items-center gap-3 px-4 md:px-6">
+        <MobileMenu checklists={checklists} />
+        <Link href="/" className="flex items-center gap-2 lg:hidden">
+          <span className="grid size-6 place-items-center bg-ink font-mono text-[10px] font-semibold text-white">
+            V
+          </span>
+          <span className="text-sm font-semibold tracking-tight">VIBE HANDBOOK</span>
+        </Link>
+
+        <nav aria-label="현재 위치" className="hidden min-w-0 items-center gap-2 text-[13px] lg:flex">
+          <Link href="/" className="font-semibold tracking-tight">
+            VIBE HANDBOOK
+          </Link>
+          {current && (
+            <>
+              <span className="text-line-strong" aria-hidden="true">/</span>
+              <span className="font-mono text-[11px] tracking-[0.12em] text-faint">{current.section.label}</span>
+              <span className="text-line-strong" aria-hidden="true">/</span>
+              <span className="truncate text-muted" aria-current={isExactPage ? "page" : undefined}>
+                {current.title}
+              </span>
+            </>
+          )}
+        </nav>
+
+        <button
+          type="button"
+          onClick={openSearch}
+          className="ml-auto flex h-9 items-center gap-2 rounded-md border border-line bg-canvas px-3 text-[13px] text-muted hover:border-line-strong sm:w-64"
+        >
+          <Icon name="search" size={15} />
+          <span className="hidden sm:inline">영상 · 프롬프트 검색</span>
+          <span className="sr-only sm:hidden">영상 · 프롬프트 검색</span>
+          <kbd className="ml-auto hidden rounded border border-line px-1.5 font-mono text-[10px] text-faint sm:block">
+            ⌘K
+          </kbd>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function MobileMenu({ checklists }: { checklists: TrackedChecklist[] }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  // 경로가 바뀌면 메뉴를 닫습니다.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    if (open) setOpen(false);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="메뉴 열기"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className="-ml-1 grid size-9 place-items-center rounded-md hover:bg-subtle lg:hidden"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+      <dialog
+        ref={ref}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === ref.current) setOpen(false);
+        }}
+        aria-label="핸드북 메뉴"
+        className="m-0 h-dvh max-h-none w-[min(320px,86vw)] max-w-none bg-paper p-0 text-ink lg:hidden"
+      >
+        <div className="flex h-14 items-center justify-between border-b border-line px-4">
+          <span className="text-sm font-semibold">VIBE HANDBOOK</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="메뉴 닫기"
+            className="grid size-9 place-items-center rounded-md hover:bg-subtle"
+          >
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+        <div className="space-y-6 p-3 pb-10">
+          <ProgressMeter checklists={checklists} />
+          <SidebarNav onNavigate={() => setOpen(false)} />
+        </div>
+      </dialog>
+    </>
+  );
+}
