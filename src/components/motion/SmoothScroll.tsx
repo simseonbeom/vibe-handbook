@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollSmoother, ScrollTrigger, scrollToTarget, getSmoother } from "@/lib/motion";
+import { gsap, ScrollSmoother, ScrollTrigger, scrollToTarget } from "@/lib/motion";
 
 /**
  * GSAP ScrollSmoother로 페이지 전체를 부드럽게 스크롤합니다.
@@ -34,10 +34,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     return () => mm.revert();
   });
 
-  // 페이지를 옮기면 맨 위에서 시작하고, 길이가 바뀐 만큼 다시 계산합니다.
+  // 페이지 길이가 바뀐 만큼 다시 계산합니다(맨 위로 옮기기는 app/template.tsx에서).
   useEffect(() => {
-    const smoother = getSmoother();
-    if (!location.hash) smoother?.scrollTop(0);
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [pathname]);

@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { PageMotion } from "@/components/motion/PageMotion";
 import { Micro } from "@/components/motion/Micro";
 
 const KEY = "vhb:sidebar-collapsed";
@@ -78,7 +77,6 @@ export function AppShell({
           {children}
         </div>
       </SmoothScroll>
-      <PageMotion />
       <Micro />
     </Ctx.Provider>
   );
