@@ -1,3 +1,4 @@
+import { AREAS, CORE } from "@/content/ai-check";
 import { DOC_PAGES, docHref } from "@/content";
 import { SECTIONS, TERMS, TROUBLES, VIDEOS, videoHref } from "@/content/videos";
 import type { Block } from "@/content/types";
@@ -86,6 +87,13 @@ export function buildSearchIndex(): SearchEntry[] {
       section: "GUIDE",
       headings: SECTIONS.map((s) => s.title),
       body: "모든 영상의 프롬프트 복사",
+    },
+    {
+      href: "/guide/ai-check",
+      title: "AI 티 체크리스트",
+      section: "GUIDE",
+      headings: ["핵심 여섯 가지", ...AREAS.map((a) => a.title)],
+      body: [...CORE, ...AREAS.flatMap((a) => a.items)].map((i) => plain(i.text)).join(" ") + " " + AREAS.flatMap((a) => a.fixes.map((f) => f.text)).join(" "),
     },
     {
       href: "/guide/glossary",

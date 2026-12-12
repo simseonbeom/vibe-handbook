@@ -10,6 +10,7 @@ let cache: SearchEntry[] | null = null;
 /** 검색어를 입력하기 전에 보여 주는 바로가기 [이름, 주소, 표시] */
 const QUICK_LINKS: [string, string, string][] = [
   ["프롬프트 모아 보기", "/guide/prompts", "GUIDE"],
+  ["AI 티 체크리스트", "/guide/ai-check", "GUIDE"],
   ["도구와 요금", "/guide/tools", "GUIDE"],
   ["자주 막히는 곳", "/guide/troubles", "GUIDE"],
   ["용어 사전", "/guide/glossary", "GUIDE"],

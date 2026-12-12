@@ -34,6 +34,7 @@ export const NAV: NavSection[] = [
       { title: "이 핸드북 쓰는 법", href: "/start/how-to" },
       { title: "도구와 요금", href: "/guide/tools" },
       { title: "프롬프트 모아 보기", href: "/guide/prompts" },
+      { title: "AI 티 체크리스트", href: "/guide/ai-check" },
       { title: "용어 사전", href: "/guide/glossary" },
       { title: "자주 막히는 곳", href: "/guide/troubles" },
     ],

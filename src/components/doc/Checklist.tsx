@@ -90,7 +90,7 @@ export function Checklist({
           );
         })}
       </ul>
-      <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-[12px] text-faint">
+      <div className="no-print flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-[12px] text-faint">
         <span>체크 상태는 이 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다.</span>
         {done > 0 && (
           <button

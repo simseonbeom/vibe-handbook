@@ -168,4 +168,37 @@
     padding: 0 !important;
     margin: 0 !important;
   }
+  /* 부드러운 스크롤 · 고정 메뉴를 풀어 종이에 그대로 흐르게 */
+  #smooth-wrapper,
+  #smooth-content {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  .lg\:pl-\[var\(--side\)\] {
+    padding-left: 0 !important;
+  }
+  .pt-14 {
+    padding-top: 0 !important;
+  }
+  .fixed {
+    display: none !important;
+  }
+  html.motion .motion-page,
+  .motion-page *:not([aria-hidden="true"]) {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .break-inside-avoid-page {
+    break-inside: auto;
+  }
+  section li,
+  pre {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 14mm 12mm;
+  }
 }
