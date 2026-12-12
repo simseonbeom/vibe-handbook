@@ -1,7 +1,7 @@
-:HL["/vibe-handbook/_next/static/chunks/2yeunzpn0244i.css","style"]
+:HL["/vibe-handbook/_next/static/chunks/1ensqct3wvpwn.css","style"]
 :HL["/vibe-handbook/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/vibe-handbook/_next/static/media/PretendardVariable-s.p.0ztvx5mb7lxp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"code","t":"d","k":"4-3","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"videos","h":64,"c":"$Q2"}]]
-0:{"b":"pBCfF13a76UWyk1ZZFOCk","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"9M-iNKCmgbtdeDy9UawOI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
