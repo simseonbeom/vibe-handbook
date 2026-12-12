@@ -7,7 +7,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "이론",
     title: "Higgsfield 소개: 요금과 엔진 고르기",
-    minutes: 10,
+    minutes: 9,
     oneLine: "Higgsfield로 이미지를 만들기 전에 요금제·크레딧·이미지 엔진을 정리하고, 이 강의에서 쓸 엔진을 고릅니다.",
     tools: ["Higgsfield"],
     goals: [
@@ -84,7 +84,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "이론+실습",
     title: "Higgsfield 사이트 둘러보기 → Claude에 연결",
-    minutes: 12,
+    minutes: 7,
     oneLine: "Higgsfield 사이트에서 무엇을 할 수 있는지 메뉴로 둘러보고(만들지는 않음), Claude 채팅에 Higgsfield를 연결합니다.",
     tools: ["Higgsfield", "Claude 채팅", "Higgsfield MCP"],
     goals: [
@@ -192,7 +192,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "실습",
     title: "우리 제품 만들기: 로고 → 물숲 라벨 → 스튜디오 컷 → 자연 스틸 컷",
-    minutes: 20,
+    minutes: 11,
     oneLine: "Claude에게 짧게 부탁해 물숲 로고를 만들고, 집에서 찍은 병에 라벨을 입혀 우리 제품을 만든 뒤 스튜디오 컷과 자연 스틸 컷을 찍습니다.",
     tools: ["Claude 채팅", "Higgsfield MCP", "Pinterest"],
     goals: [
@@ -396,7 +396,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "실습",
     title: "섹션별 이미지 기획안 → 한 번에 만들어 시안에 넣기",
-    minutes: 15,
+    minutes: 6,
     oneLine: "섹션마다 들어갈 이미지 기획안을 먼저 받고, 물숲 세럼으로 여러 장을 만들어 시안의 임시 사진을 바꿉니다.",
     tools: ["Claude Design", "Higgsfield MCP"],
     goals: [
@@ -535,7 +535,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "실습",
     title: "모델 만들기 → 핀터레스트 레이아웃으로 섹션 바꾸기",
-    minutes: 15,
+    minutes: 8,
     oneLine: "AI 티가 나지 않게 디렉팅해서 물숲 모델을 만들어 등록하고, 핀터레스트 레이아웃 세 가지로 시안의 섹션 2 · 3 · 6을 바꿉니다.",
     tools: ["Claude Design", "Higgsfield MCP", "Pinterest"],
     goals: [
@@ -910,7 +910,7 @@ export const VIDEOS_B: Video[] = [
     section: "3",
     kind: "실습",
     title: "히어로를 시안에 넣고 최종 시안 확정",
-    minutes: 13,
+    minutes: 6,
     oneLine: "3-6에서 만든 히어로를 비워 둔 첫 화면에 넣고, 남은 곳을 한 줄씩 다듬어 디자인 시안을 확정합니다.",
     tools: ["Higgsfield", "Claude Design"],
     goals: [

@@ -134,7 +134,6 @@ export default async function VideoPage({ params }: PageProps<"/videos/[code]">)
               <span className="font-mono text-[26px] font-semibold leading-none tracking-tight text-ink">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              {part.length && <span className="font-mono text-[11px] text-faint md:mt-2 md:block">{part.length}</span>}
             </div>
             <div className="min-w-0">
               <h3 className="text-[19px] font-semibold tracking-tight">{part.title}</h3>

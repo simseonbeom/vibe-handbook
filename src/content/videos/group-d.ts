@@ -9,7 +9,7 @@ export const VIDEOS_D: Video[] = [
     section: "6",
     kind: "이론+실습",
     title: "GitHub 처음 써 보기, 저장소에 올리기",
-    minutes: 13,
+    minutes: 10,
     oneLine:
       "Git과 GitHub이 무엇인지 배우고, `mulsoop-web` 폴더를 저장소로 만들어 첫 커밋을 한 뒤 GitHub 공개 저장소에 올립니다.",
     tools: ["Claude Code", "Git", "GitHub", "Chrome"],
@@ -154,7 +154,7 @@ export const VIDEOS_D: Video[] = [
     section: "6",
     kind: "이론+실습",
     title: "GitHub Pages로 배포하고 확인하기",
-    minutes: 15,
+    minutes: 13,
     oneLine:
       "배포 전에 알아 둘 웹 상식(서버 · 도메인 · DNS · 호스팅 고르기)을 정리하고, `mulsoop-web` 저장소를 GitHub Pages로 배포해 실제 주소로 엽니다.",
     tools: ["Claude Code", "GitHub Pages", "Chrome"],
@@ -366,7 +366,7 @@ export const VIDEOS_D: Video[] = [
     section: "7",
     kind: "이론+실습",
     title: "Claude Code에 Figma MCP 연결, 만든 웹을 Figma로 옮기기",
-    minutes: 15,
+    minutes: 7,
     oneLine:
       "Figma 요금제와 MCP 한도를 확인하고, Claude Code에 Figma MCP를 연결해 물숲 사이트를 변수 · 텍스트 스타일 · 컴포넌트까지 갖춘 Figma 파일로 옮깁니다.",
     tools: ["Figma", "Figma MCP", "Claude Code"],
@@ -494,7 +494,7 @@ export const VIDEOS_D: Video[] = [
     section: "7",
     kind: "실습",
     title: "Figma에서 고치고 새 페이지까지 만들어 Claude Code로 반영",
-    minutes: 20,
+    minutes: 7,
     oneLine:
       "Figma 변수와 섹션 디자인을 고쳐 링크로 코드에 반영하고, 배경 글자에 ScrollTrigger 움직임을 넣은 뒤, Figma 에이전트로 만든 로그인 페이지를 Claude Code로 개발합니다.",
     tools: ["Figma", "Figma 에이전트", "Claude Code", "GSAP ScrollTrigger", "Chrome"],
@@ -716,7 +716,7 @@ export const VIDEOS_D: Video[] = [
     section: "8",
     kind: "실습",
     title: "상담 예약 · 마이페이지 · 회원가입 화면 만들기",
-    minutes: 20,
+    minutes: 9,
     oneLine:
       "Figma 에이전트로 상담 예약 · 마이페이지 · 회원가입 화면을 만들어 Claude Code로 개발하고, 서브 페이지 움직임과 SPA처럼 부드러운 페이지 전환을 넣습니다.",
     tools: ["Figma 에이전트", "Claude Code", "GSAP", "View Transitions", "Barba.js", "Chrome"],
@@ -872,7 +872,7 @@ export const VIDEOS_D: Video[] = [
     section: "8",
     kind: "실습",
     title: "Supabase 연결하고 회원가입 · 로그인 붙이기",
-    minutes: 9,
+    minutes: 8,
     oneLine:
       "Supabase 무료 프로젝트를 만들고 Claude Code에 Supabase MCP를 연결한 뒤, 예약 테이블(RLS 포함)을 만들고 회원가입 · 로그인을 실제로 동작하게 합니다.",
     tools: ["Supabase", "Supabase MCP", "Claude Code", "Chrome"],
@@ -1002,7 +1002,7 @@ export const VIDEOS_D: Video[] = [
     section: "8",
     kind: "실습",
     title: "상담 예약 저장하고 마이페이지에서 보기",
-    minutes: 10,
+    minutes: 6,
     oneLine:
       "상담 예약을 Supabase에 저장하고 마이페이지에 내 예약만 보이게 한 뒤, 두 테스트 계정으로 RLS를 확인하고 커밋 · 푸시해 배포 사이트에서도 동작하게 합니다.",
     tools: ["Claude Code", "Supabase", "Chrome", "GitHub Pages"],
@@ -1112,7 +1112,7 @@ export const VIDEOS_D: Video[] = [
     section: "B",
     kind: "이론+실습",
     title: "사이트 주소로 물숲 브랜드 등록하기",
-    minutes: 8,
+    minutes: 4,
     oneLine:
       "배포한 물숲 사이트 주소 하나로 Higgsfield Ads Studio가 브랜드와 제품을 정리하게 하고, 잘못 읽은 곳을 찾아봅니다.",
     tools: ["Claude 채팅", "Higgsfield MCP", "Ads Studio"],
@@ -1229,7 +1229,7 @@ export const VIDEOS_D: Video[] = [
     section: "B",
     kind: "실습",
     title: "SNS 광고 만들고 인스타그램에 올리기",
-    minutes: 13,
+    minutes: 4,
     oneLine:
       "Ads Studio로 인스타그램 피드 광고 3개와 스토리 광고 2개를 만들고, 하나를 골라 Claude Code가 Chrome으로 실제 인스타그램 계정에 올리게 합니다(공유 직전에는 사람이 확인).",
     tools: ["Claude 채팅", "Higgsfield Ads Studio", "Claude Code", "Chrome", "Instagram"],

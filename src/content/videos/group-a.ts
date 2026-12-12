@@ -62,7 +62,7 @@ export const VIDEOS_A: Video[] = [
     section: "0",
     kind: "이론",
     title: "디자인과 개발, 이제 혼자서도 할 수 있을까요?",
-    minutes: 7,
+    minutes: 6,
     oneLine: "디자인과 개발의 경계가 흐려진 지금, 왜 혼자서 두 역할을 오가는 법을 배우는지 숫자로 봅니다.",
     tools: ["Claude", "Higgsfield", "Claude Code", "Figma"],
     goals: [
@@ -117,7 +117,7 @@ export const VIDEOS_A: Video[] = [
     section: "0",
     kind: "이론",
     title: "이 강의에서 쓰는 도구, 무엇부터 알면 될까요?",
-    minutes: 7,
+    minutes: 8,
     oneLine: "AI를 처음 쓰는 분을 위해 Claude · Higgsfield · MCP가 각각 무엇이고 어떻게 이어지는지 봅니다.",
     tools: ["Claude", "Higgsfield", "MCP"],
     goals: [
@@ -232,7 +232,7 @@ export const VIDEOS_A: Video[] = [
     section: "1",
     kind: "실습",
     title: "사진 한 장으로 Claude와 함께 브랜드 기획",
-    minutes: 12,
+    minutes: 11,
     oneLine: "화장대 사진 한 장으로 Claude와 질문을 주고받으며 브랜드 물숲(MULSOOP)을 정하고 기획서로 정리합니다.",
     tools: ["Claude 채팅", "Claude 프로젝트"],
     goals: [
@@ -415,7 +415,7 @@ export const VIDEOS_A: Video[] = [
     section: "2",
     kind: "이론",
     title: "AI 티 나는 웹과 안 나는 웹",
-    minutes: 7,
+    minutes: 10,
     oneLine: "AI가 만든 웹이 왜 다 비슷해 보이는지 알고, 강의 내내 쓸 AI 티 체크리스트를 만듭니다.",
     tools: ["Claude Design"],
     goals: [
@@ -491,7 +491,7 @@ export const VIDEOS_A: Video[] = [
     section: "2",
     kind: "실습",
     title: "첫 랜딩 페이지 시안을 Claude Design으로 만들고 기능 둘러보기",
-    minutes: 15,
+    minutes: 11,
     oneLine: "물숲 기획서로 Claude Design 시안을 만들고, 기능을 둘러본 뒤 체크리스트로 점검해 세 가지 방법으로 고칩니다.",
     tools: ["Claude 프로젝트", "Claude Design"],
     goals: [
@@ -621,7 +621,7 @@ export const VIDEOS_A: Video[] = [
     section: "2",
     kind: "실습",
     title: "AI 티 지우기 ① 큰 틀부터 정리하기",
-    minutes: 10,
+    minutes: 7,
     oneLine: "빈 사진 자리를 무료 이미지로 임시로 채우고, 흰 배경 · 검은 글자로 정리하고, 한국어 · 영어 두 언어로 만듭니다.",
     tools: ["Claude Design", "Unsplash"],
     goals: [
@@ -744,7 +744,7 @@ export const VIDEOS_A: Video[] = [
     section: "2",
     kind: "실습",
     title: "AI 티 지우기 ② 레퍼런스로 섹션 바꾸기",
-    minutes: 9,
+    minutes: 8,
     oneLine: "Pinterest 레퍼런스의 필요한 부분만 캡처해 섹션 두 개의 배치를 바꾸고, 페이지 전체의 둥근 모서리를 각지게 바꿉니다.",
     tools: ["Claude Design", "Pinterest"],
     goals: [
