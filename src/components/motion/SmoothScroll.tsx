@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollSmoother, ScrollTrigger, scrollToTarget } from "@/lib/motion";
+import { gsap, ScrollSmoother, scrollToTarget } from "@/lib/motion";
 
 /**
  * GSAP ScrollSmoother로 페이지 전체를 부드럽게 스크롤합니다.
@@ -13,7 +12,6 @@ import { gsap, ScrollSmoother, ScrollTrigger, scrollToTarget } from "@/lib/motio
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -33,12 +31,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     });
     return () => mm.revert();
   });
-
-  // 페이지 길이가 바뀐 만큼 다시 계산합니다(맨 위로 옮기기는 app/template.tsx에서).
-  useEffect(() => {
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, [pathname]);
 
   // 같은 페이지 안의 #링크는 부드러운 스크롤로 이동합니다.
   useEffect(() => {

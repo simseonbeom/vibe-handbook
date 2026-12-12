@@ -21,7 +21,7 @@ const REVEAL = [
   "[data-doc] nav[aria-label='이전 / 다음 문서'] > *",
 ].join(",");
 
-const EASE = "power2.out";
+const EASE = "power3.out";
 
 function innermost(list: HTMLElement[]) {
   return list.filter((el) => !list.some((other) => other !== el && el.contains(other)));
@@ -51,7 +51,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         const h1 = header?.querySelector("h1");
 
         // 1) 페이지 전체가 살짝 떠오르며 나타납니다.
-        gsap.fromTo(el, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: EASE, clearProps: "transform", onComplete: () => ScrollTrigger.refresh() });
+        gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power1.out" });
 
         // 2) 큰 제목은 줄 단위로 올라옵니다. 글꼴이 늦게 와도 줄을 다시 나눕니다.
         if (h1) {
@@ -61,12 +61,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
             linesClass: "split-line",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.lines, { yPercent: 100, duration: 1, ease: "expo.out", stagger: 0.07, delay: 0.05 }),
+              gsap.from(self.lines, { yPercent: 100, duration: 0.8, ease: EASE, stagger: 0.07, delay: 0.05 }),
           });
         }
         if (header) {
           const rest = Array.from(header.children).filter((c) => c !== h1);
-          gsap.from(rest, { autoAlpha: 0, y: 10, duration: 0.8, ease: EASE, stagger: 0.06, delay: 0.18 });
+          gsap.from(rest, { autoAlpha: 0, y: 12, duration: 0.7, ease: EASE, stagger: 0.06, delay: 0.18 });
         }
 
         // 3) 홈 히어로
@@ -76,7 +76,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
             mask: "lines",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.018, delay: 0.1 }),
+              gsap.from(self.chars, { yPercent: 110, duration: 0.85, ease: "power4.out", stagger: 0.018, delay: 0.1 }),
           }),
         );
         el.querySelectorAll<HTMLElement>("[data-split='words']").forEach((t) =>
@@ -85,11 +85,11 @@ export default function Template({ children }: { children: React.ReactNode }) {
             mask: "words",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.words, { yPercent: 110, duration: 1, ease: "expo.out", stagger: 0.05, delay: 0.45 }),
+              gsap.from(self.words, { yPercent: 110, duration: 0.8, ease: EASE, stagger: 0.05, delay: 0.45 }),
           }),
         );
         el.querySelectorAll<HTMLElement>("[data-intro]").forEach((t) =>
-          gsap.from(t, { autoAlpha: 0, y: 14, duration: 0.9, ease: EASE, delay: 0.55 + Number(t.dataset.intro || 0) * 0.07 }),
+          gsap.from(t, { autoAlpha: 0, y: 14, duration: 0.75, ease: EASE, delay: 0.55 + Number(t.dataset.intro || 0) * 0.07 }),
         );
         el.querySelectorAll<HTMLElement>("[data-count]").forEach((t) => {
           const obj = { v: 0 };
@@ -106,7 +106,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         const targets = innermost(gsap.utils.toArray<HTMLElement>(REVEAL, el)).filter(
           (t) => !header?.contains(t) && !t.closest("[data-split],[data-intro]"),
         );
-        gsap.set(targets, { autoAlpha: 0, y: 18 });
+        gsap.set(targets, { autoAlpha: 0, y: 16 });
         ScrollTrigger.batch(targets, {
           start: "top 94%",
           once: true,
@@ -114,7 +114,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
             gsap.to(batch, {
               autoAlpha: 1,
               y: 0,
-              duration: 0.9,
+              duration: 0.7,
               ease: EASE,
               stagger: 0.06,
               delay: performance.now() - start < 400 ? 0.3 : 0,

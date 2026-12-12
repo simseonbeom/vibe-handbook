@@ -7,6 +7,8 @@ import { SplitText } from "gsap/SplitText";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+  // 끝날 때 3D → 2D로 바뀌며 글자가 다시 그려지는(떨려 보이는) 것을 막습니다.
+  gsap.config({ force3D: true });
 }
 
 export { gsap, ScrollTrigger, ScrollSmoother, SplitText };
