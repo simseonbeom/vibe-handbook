@@ -23,6 +23,11 @@ const REVEAL = [
 
 const EASE = "power3.out";
 
+/** 마스크 상자가 g · y · p 같은 글자 아랫부분을 자르지 않도록 위아래 여유를 줍니다(자리는 그대로). */
+function roomy(self: SplitText) {
+  gsap.set(self.masks, { paddingTop: "0.08em", marginTop: "-0.08em", paddingBottom: "0.22em", marginBottom: "-0.22em" });
+}
+
 function innermost(list: HTMLElement[]) {
   return list.filter((el) => !list.some((other) => other !== el && el.contains(other)));
 }
@@ -61,7 +66,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
             linesClass: "split-line",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.lines, { yPercent: 100, duration: 0.8, ease: EASE, stagger: 0.07, delay: 0.05 }),
+              (roomy(self),
+              gsap.from(self.lines, { yPercent: 125, duration: 0.8, ease: EASE, stagger: 0.07, delay: 0.05 })),
           });
         }
         if (header) {
@@ -76,7 +82,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
             mask: "lines",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.chars, { yPercent: 110, duration: 0.85, ease: "power4.out", stagger: 0.018, delay: 0.1 }),
+              (roomy(self),
+              gsap.from(self.chars, { yPercent: 130, duration: 0.85, ease: "power4.out", stagger: 0.018, delay: 0.1 })),
           }),
         );
         el.querySelectorAll<HTMLElement>("[data-split='words']").forEach((t) =>
@@ -85,7 +92,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
             mask: "words",
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.words, { yPercent: 110, duration: 0.8, ease: EASE, stagger: 0.05, delay: 0.45 }),
+              (roomy(self),
+              gsap.from(self.words, { yPercent: 130, duration: 0.8, ease: EASE, stagger: 0.05, delay: 0.45 })),
           }),
         );
         el.querySelectorAll<HTMLElement>("[data-intro]").forEach((t) =>
