@@ -1,3 +1,4 @@
+import { CourseCTA } from "@/components/course/CourseCTA";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getPrevNext, type NavItem } from "@/content/nav";
@@ -52,6 +53,8 @@ export function DocShell({
           </header>
 
           {children}
+
+          <CourseCTA />
 
           {(nav.prev || nav.next) && (
             <nav aria-label="이전 / 다음 문서" className="no-print mt-24 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">

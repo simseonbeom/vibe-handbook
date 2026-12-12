@@ -1,3 +1,4 @@
+import { CourseCTA } from "@/components/course/CourseCTA";
 import Link from "next/link";
 import { SECTIONS, VIDEOS, promptCount, videoHref } from "@/content/videos";
 import { Icon } from "@/components/ui/Icon";
@@ -204,6 +205,7 @@ export default function Home() {
               용어 사전
             </Link>
           </div>
+          <CourseCTA />
         </section>
       </div>
     </div>

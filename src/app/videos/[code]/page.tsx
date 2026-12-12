@@ -17,7 +17,11 @@ export async function generateMetadata({ params }: PageProps<"/videos/[code]">):
   const { code } = await params;
   const v = getVideo(code);
   if (!v) return {};
-  return { title: `${v.code} ${v.title}`, description: v.oneLine };
+  return {
+    title: `${v.code} ${v.title}`,
+    description: `${v.oneLine} 바이브 코딩 & 바이브 디자인 영상 ${v.code} 가이드와 프롬프트.`,
+    alternates: { canonical: `./` },
+  };
 }
 
 const TONE = {

@@ -12,6 +12,8 @@ import { Topbar } from "@/components/layout/Topbar";
 import { ProgressMeter } from "@/components/layout/ProgressMeter";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import { TRACKED_CHECKLISTS } from "@/content";
+import { CourseCTA } from "@/components/course/CourseCTA";
+import { SITE_KEYWORDS, SITE_URL } from "@/content/site";
 
 const pretendard = localFont({
   src: "../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
@@ -24,18 +26,23 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "바이브 코딩 & 바이브 디자인 — 수강생 핸드북",
-    template: "%s · 바이브 코딩 & 디자인 핸드북",
+    default: "바이브 코딩 & 바이브 디자인 핸드북 — Claude · Higgsfield로 AI 티 안 나는 웹 만들기",
+    template: "%s · 바이브 코딩 & 바이브 디자인 핸드북",
   },
   description:
-    "인프런 강의 「바이브 코딩 & 바이브 디자인」 수강생용 핸드북. 영상별 파트 가이드, 함께 알아두면 좋은 것, 영상에서 쓴 프롬프트를 바로 복사해 쓸 수 있습니다.",
+    "바이브 코딩과 바이브 디자인을 처음부터 끝까지. Claude Design으로 시안, Higgsfield로 제품 사진 · 모델 · 히어로 영상, Claude Code로 개발, GitHub Pages 배포, Figma MCP, Supabase 로그인까지. 인프런 강의 「바이브 코딩 & 바이브 디자인」의 영상별 가이드와 바로 복사해 쓰는 프롬프트, AI 티 체크리스트를 모았습니다.",
+  keywords: SITE_KEYWORDS,
+  alternates: { canonical: "./" },
   openGraph: {
-    title: "바이브 코딩 & 바이브 디자인 — 수강생 핸드북",
-    description: "영상별 파트 가이드 · 알아두면 좋은 것 · 바로 쓰는 프롬프트",
+    title: "바이브 코딩 & 바이브 디자인 핸드북",
+    description: "AI 티 안 나는 웹을 디자인부터 배포 · 로그인 · 광고까지. 영상별 가이드 · 프롬프트 · AI 티 체크리스트",
     type: "website",
     locale: "ko_KR",
+    siteName: "바이브 코딩 & 바이브 디자인 핸드북",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -77,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <SidebarNav />
               </div>
               <div className="shrink-0 border-t border-line p-4">
+                <CourseCTA variant="compact" />
                 <ProgressMeter checklists={TRACKED_CHECKLISTS} />
               </div>
             </aside>
