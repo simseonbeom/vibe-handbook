@@ -1,4 +1,4 @@
-:HL["/vibe-handbook/_next/static/chunks/05q4q0ipakcxz.css","style"]
+:HL["/vibe-handbook/_next/static/chunks/28j6c8zg2obsa.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"ooMGMqfgoFOHRKtsKzSYx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"stS5nzsD6ETrW3KPC37Hh","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
