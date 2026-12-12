@@ -45,7 +45,7 @@ export function ProgressMeter({
           <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${shown}%` }} />
         </div>
         <p className="mt-2 text-[11.5px] text-muted">
-          할 수 있게 된 것 {hydrated ? done : 0}/{total}개
+          진행 상황 {hydrated ? done : 0}/{total}개
         </p>
       </div>
     );
