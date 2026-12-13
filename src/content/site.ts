@@ -4,10 +4,10 @@ export const COURSE_NAME = "바이브 코딩 & 바이브 디자인";
 
 /**
  * 인프런 강의 주소(결제 가능한 홍보 링크).
- * 강의가 열리면 여기에 주소만 넣고 다시 배포하면 핸드북 전체의 「강의 보러 가기」가 켜집니다.
- * 비어 있는 동안은 「인프런 오픈 예정」으로 보입니다.
+ * 2026-12-13 강의 오픈. 주소를 바꾸면 핸드북 전체의 「강의 보러 가기」가 함께 바뀝니다.
+ * 비워 두면 「인프런 오픈 예정」으로 돌아갑니다.
  */
-export const COURSE_URL = "";
+export const COURSE_URL = "https://inf.run/vHnSV";
 
 export const SITE_KEYWORDS = [
   "바이브 코딩",
